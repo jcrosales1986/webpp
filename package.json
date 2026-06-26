@@ -1,0 +1,28 @@
+{
+  "name": "aether-proxy",
+  "version": "1.0.0",
+  "description": "A premium web proxy for bypassing firewalls with dynamic rewriting and cookie scoping.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "cookie": "^0.6.0",
+    "express": "^4.19.2",
+    "mime-types": "^2.1.35",
+    "set-cookie-parser": "^2.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "proxy",
+    "web-proxy",
+    "firewall-bypass",
+    "express",
+    "cheerio"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}

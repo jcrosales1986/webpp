@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether Web Proxy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Glows -->
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard-view" class="view-container active">
+    <header class="dashboard-header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span class="logo-text">Aether Proxy</span>
+      </div>
+      <button class="settings-btn-nav" id="settings-trigger-dash" title="Open Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main class="dashboard-main">
+      <div class="search-section">
+        <h1>Secure Web Gateway</h1>
+        <p class="subtitle">Bypass network firewalls and browse the web anonymously.</p>
+        
+        <form id="proxy-form" class="url-form">
+          <div class="input-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="target-url-input" placeholder="Enter target URL (e.g. google.com, wikipedia.org)..." autofocus required autocomplete="off">
+            <button type="submit" class="submit-btn">
+              <span>Go</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="quick-links-section">
+        <h2>Quick Access</h2>
+        <div class="quick-links-grid">
+          <div class="quick-card" data-url="google.com">
+            <div class="card-glow"></div>
+            <div class="card-icon google-color">G</div>
+            <span class="card-title">Google</span>
+          </div>
+          <div class="quick-card" data-url="wikipedia.org">
+            <div class="card-glow"></div>
+            <div class="card-icon wiki-color">W</div>
+            <span class="card-title">Wikipedia</span>
+          </div>
+          <div class="quick-card" data-url="reddit.com">
+            <div class="card-glow"></div>
+            <div class="card-icon reddit-color">R</div>
+            <span class="card-title">Reddit</span>
+          </div>
+          <div class="quick-card" data-url="youtube.com">
+            <div class="card-glow"></div>
+            <div class="card-icon yt-color">Y</div>
+            <span class="card-title">YouTube</span>
+          </div>
+          <div class="quick-card" data-url="duckduckgo.com">
+            <div class="card-glow"></div>
+            <div class="card-icon ddg-color">D</div>
+            <span class="card-title">DuckDuckGo</span>
+          </div>
+          <div class="quick-card" data-url="github.com">
+            <div class="card-glow"></div>
+            <div class="card-icon github-color">H</div>
+            <span class="card-title">GitHub</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="dashboard-footer">
+      <p>Aether Web Proxy &copy; 2026. Made for security testing and education.</p>
+    </footer>
+  </div>
+
+  <!-- BROWSER VIEW (IFRAME CONTAINER) -->
+  <div id="browser-view" class="view-container">
+    <header class="browser-navbar">
+      <div class="nav-controls">
+        <button id="nav-home" title="Go Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </button>
+        <button id="nav-back" title="Go Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button id="nav-forward" title="Go Forward">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <button id="nav-reload" title="Reload Page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="address-bar-wrapper">
+        <div class="lock-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <input type="text" id="browser-address-bar" placeholder="Enter target URL..." autocomplete="off">
+      </div>
+
+      <div class="nav-actions">
+        <button id="settings-trigger-nav" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="iframe-wrapper">
+      <iframe id="proxy-frame" name="proxy-frame" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe>
+      <div id="frame-loader" class="frame-loader">
+        <div class="spinner"></div>
+        <span>Securing connection...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-overlay" class="modal-overlay">
+    <div class="settings-modal">
+      <div class="modal-header">
+        <h3>Proxy Configuration</h3>
+        <button id="settings-close" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-group">
+          <label for="settings-ua">User-Agent Spoofer</label>
+          <p class="settings-desc">Change the identity reported to the target server.</p>
+          <div class="select-wrapper">
+            <select id="settings-ua">
+              <option value="default">Default Browser Identity</option>
+              <option value="chrome">Google Chrome (Windows)</option>
+              <option value="firefox">Mozilla Firefox (Windows)</option>
+              <option value="safari">Apple Safari (Mac)</option>
+              <option value="mobile">Apple Safari (iPhone)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="toggle-wrapper">
+            <div class="toggle-text">
+              <label for="settings-block-js">Block Scripts</label>
+              <p class="settings-desc">Disables JavaScript execution. Makes browsing faster and prevents some scripts from running, though it can break modern apps.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settings-block-js">
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-group danger-zone">
+          <label>Data & Isolation</label>
+          <p class="settings-desc">Clear cached cookies and session data stored in this proxy session.</p>
+          <button id="clear-cookies-btn" class="danger-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+              <path d="M19 7l-.867 12.142A2 2 0 0 1 16.138 21H7.862a2 2 0 0 1-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v3M4 7h16"></path>
+            </svg>
+            Clear Proxy Cookies
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="settings-save" class="primary-btn">Apply Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
